@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderTeam - Contact</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HEADER : identique sur toutes les pages                  -->
+    <div class="header">
+        <h1>🌍 WanderTeam</h1>
+        <p>Partons à l'aventure ensemble — depuis Kinshasa, vers le monde entier !</p>
+    </div>
+
+    <!-- MENU : Navigation identique sur toutes les pages         -->
+    <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="conseils.html">Conseils</a>
+        <a href="equipe.html">Équipe</a>
+        <a href="contact.html">Contact</a>
+        <a href="a-propos.html">À propos</a>
+    </div>
+
+    <div class="contenu">
+
+        <h2>📧 Contacte l'équipe WanderTeam</h2>
+        
+        <!-- Introduction enrichie -->
+        <p>
+            Tu as une question sur une destination ? Tu veux des précisions
+            sur les prix des billets depuis Kinshasa ? Tu as un bon plan à
+            partager avec la communauté WanderTeam ? Ou tu veux simplement
+            nous encourager dans notre projet ?
+            <b>On est là et on te répond !</b>
+        </p>
+        <p>
+            Remplis le formulaire ci-dessous. En cliquant sur "Envoyer",
+            Gmail s'ouvre automatiquement avec ton message déjà rédigé —
+            tu n'as plus qu'à confirmer l'envoi. Notre équipe te répond
+            généralement <b>dans les 24 à 48 heures</b>, du lundi au vendredi.
+        </p>
+
+
+        <!-- ================================================== -->
+        <!-- FORMULAIRE DE CONTACT                              -->
+        <!-- Plus simple que la réservation : juste le nom,    -->
+        <!-- l'email, le sujet et le message.                   -->
+        <!-- JavaScript intercepte le clic sur "Envoyer".      -->
+        <!-- ================================================== -->
+        <div id="formulaire-contact">
+
+            <!-- Champ 1 : Prénom -->
+            <div class="form-ligne">
+                <label for="prenom">👤 Ton prénom :</label><br>
+                <!-- "id=prenom" permet à JavaScript de lire     -->
+                <!-- la valeur de ce champ avec getElementById    -->
+                <input type="text" id="prenom"
+                    placeholder="Ex : Moise, Alice, Samuel...">
+            </div>
+
+            <!-- Champ 2 : Email du visiteur -->
+            <div class="form-ligne">
+                <label for="email-visiteur">📧 Ton adresse email (pour qu'on te réponde) :</label><br>
+                <!-- "type=email" vérifie automatiquement que    -->
+                <!-- le format de l'email est valide (@ présent) -->
+                <input type="email" id="email-visiteur"
+                    placeholder="Ex : tonnom@gmail.com">
+            </div>
+
+            <!-- Champ 3 : Sujet du message -->
+            <div class="form-ligne">
+                <label for="sujet">📌 Sujet de ton message :</label><br>
+                <!-- <select> = menu déroulant pour choisir       -->
+                <!-- le type de message envoyé                   -->
+                <select id="sujet">
+                    <option value="Question sur une destination">❓ Question sur une destination</option>
+                    <option value="Demande de devis de voyage">✈️ Demande de devis de voyage</option>
+                    <option value="Partager un bon plan de voyage">💡 Partager un bon plan de voyage</option>
+                    <option value="Signaler une erreur sur le site">🔧 Signaler une erreur sur le site</option>
+                    <option value="Félicitations pour le projet">🎉 Félicitations pour le projet</option>
+                    <option value="Collaboration ou partenariat">🤝 Collaboration ou partenariat</option>
+                    <option value="Autre question">💬 Autre question</option>
+                </select>
+            </div>
+
+            <!-- Champ 4 : Message du visiteur -->
+            <div class="form-ligne">
+                <label for="message">✍️ Ton message :</label><br>
+                <!-- <textarea> = grande zone de texte libre      -->
+                <!-- rows="7" = hauteur de 7 lignes par défaut   -->
+                <textarea id="message" rows="7"
+                    placeholder="Écris ton message ici... Plus tu es précis, mieux on pourra t'aider !&#10;&#10;Ex : Je veux voyager à Dubaï en décembre pour 10 jours. Mon budget est de 1500 $. Pouvez-vous m'aider ?"></textarea>
+            </div>
+
+            <!-- Case à cocher : newsletter -->
+            <div class="form-ligne">
+                <input type="checkbox" id="newsletter">
+                <label for="newsletter">
+                    📩 Je veux recevoir les bons plans et actualités WanderTeam par email
+                </label>
+            </div>
+
+            <!-- Bouton d'envoi -->
+            <!-- "onclick=envoyerContact()" = quand on clique,   -->
+            <!-- JavaScript exécute la fonction envoyerContact() -->
+            <br>
+            <button class="bouton-envoyer" onclick="envoyerContact()">
+                📨 Envoyer mon message
+            </button>
+
+        </div>
+        <!-- Fin du formulaire -->
+
+
+        <!-- ================================================== -->
+        <!-- BOÎTE DE CONFIRMATION (cachée par défaut)          -->
+        <!-- JavaScript l'affiche après l'envoi du formulaire.  -->
+        <!-- "display:none" dans le CSS la rend invisible        -->
+        <!-- au départ. JS la rend visible après l'envoi.       -->
+        <!-- ================================================== -->
+        <div class="message-confirmation" id="confirmation">
+            <!-- Contenu rempli dynamiquement par JavaScript    -->
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- COORDONNÉES DE L'ÉQUIPE                            -->
+        <!-- L'email et le téléphone sont CACHÉS par défaut.    -->
+        <!-- JavaScript les affiche quand on clique sur         -->
+        <!-- les boutons "Afficher". C'est plus sécurisé que    -->
+        <!-- de les écrire directement dans le HTML.            -->
+        <!-- ================================================== -->
+        <div class="encadre">
+            <h3>📍 Nos coordonnées</h3>
+
+            <p>
+                📧 <b>Email :</b>
+                <!-- Le bouton remplace l'email écrit en dur     -->
+                <!-- dans le HTML. JavaScript affiche l'email    -->
+                <!-- seulement quand on clique sur ce bouton.    -->
+                <button class="btn-photo" onclick="afficherEmail()"
+                    id="btn-email">
+                    🔓 Afficher l'email
+                </button>
+                <!-- Zone où l'email apparaîtra après le clic   -->
+                <span id="zone-email"></span>
+            </p>
+
+            <p>
+                📞 <b>Téléphone :</b>
+                <button class="btn-photo" onclick="afficherTelephone()"
+                    id="btn-tel">
+                    🔓 Afficher le numéro
+                </button>
+                <!-- Zone où le numéro apparaîtra après le clic -->
+                <span id="zone-tel"></span>
+            </p>
+
+            <p>📱 <b>Instagram :</b> @wanderteam</p>
+
+            <p>
+                📍 <b>Adresse :</b> 12, Avenue du Voyage — Kinshasa, RDC
+            </p>
+
+            <p>
+                🕐 <b>Disponibilité :</b> Lundi au Vendredi, de 8h00 à 17h00
+                (heure de Kinshasa, UTC+1)
+            </p>
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- SECTION : FAQ rapide                               -->
+        <!-- Les questions fréquentes pour aider les visiteurs  -->
+        <!-- à trouver une réponse sans même écrire un message  -->
+        <!-- ================================================== -->
+        <h3>❓ Questions fréquentes</h3>
+
+        <p>
+            Avant d'envoyer un message, vérifie si ta question est déjà
+            répondue ici :
+        </p>
+
+        <div class="conseil-box">
+            <h3>Combien coûte un billet depuis Kinshasa ?</h3>
+            <p>
+                Les prix varient beaucoup selon la destination et la saison.
+                Consulte notre page <a href="destinations.html">Destinations</a>
+                pour voir les estimations de prix pour plus de 25 destinations
+                dans le monde. En général, les destinations africaines coûtent
+                entre 300 $ et 750 $, l'Europe entre 1 000 $ et 1 200 $,
+                et l'Asie entre 900 $ et 1 800 $.
+            </p>
+        </div>
+
+        <div class="conseil-box">
+            <h3>Comment fonctionne le service de réservation ?</h3>
+            <p>
+                C'est gratuit et simple. Tu remplis le formulaire sur la page
+                <a href="reservation.html">Réservation</a>, notre équipe reçoit
+                ta demande par email et te prépare un devis personnalisé dans
+                les 48 heures. Aucun paiement n'est demandé à cette étape.
+            </p>
+        </div>
+
+        <div class="conseil-box">
+            <h3>Avez-vous des offres pour les groupes ?</h3>
+            <p>
+                Oui ! WanderTeam peut préparer des devis pour les groupes
+                scolaires, les associations, les familles nombreuses et les
+                groupes d'amis. Mentionne le nombre de personnes et ta
+                destination dans le formulaire de réservation ou contacte-nous
+                directement ici.
+            </p>
+        </div>
+
+    </div>
+    <!-- Fin du contenu principal -->
+
+
+    <!-- ======================================================== -->
+    <!-- FOOTER : identique sur toutes les pages                  -->
+    <!-- ======================================================== -->
+    <div class="footer">
+        <p>© 2026 WanderTeam — Destinations de voyage, choix et réservations</p>
+        <p>Fait avec ❤️ par les étudiants de l'UNIKIN — Promotion AIA</p>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- JAVASCRIPT DE LA PAGE CONTACT                            -->
+    <!--                                                          -->
+    <!-- Ce script fait 3 choses :                               -->
+    <!-- 1. envoyerContact() : ouvre Gmail avec le message        -->
+    <!-- 2. afficherEmail() : révèle l'email au clic             -->
+    <!-- 3. afficherTelephone() : révèle le numéro au clic       -->
+    <!--                                                          -->
+    <!-- Les infos sensibles (email, téléphone) sont cachées     -->
+    <!-- dans des variables JS, pas dans le HTML directement.    -->
+    <!-- ======================================================== -->
+    <!-- Lien vers le fichier JavaScript séparé -->
+    <script src="js/script.js"></script>
+<!-- Fin du JavaScript -->
+
+</body>
+</html>
+

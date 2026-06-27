@@ -1,0 +1,305 @@
+<!-- ============================================================ -->
+<!-- PAGE RÉSERVATION - WANDERTEAM                                -->
+<!-- Fichier : reservation.html                                   -->
+<!-- Description : Formulaire de réservation de voyage complet.  -->
+<!--               Le visiteur remplit ses informations, clique   -->
+<!--               sur "Envoyer", et Gmail s'ouvre automatique-   -->
+<!--               ment avec toutes les infos déjà remplies.      -->
+<!--               Un résumé s'affiche aussi sur la page.         -->
+<!--                                                              -->
+<!-- JAVASCRIPT utilisé ici :                                     -->
+<!--   1. Lire ce que le visiteur a écrit dans le formulaire      -->
+<!--   2. Construire un email avec ces infos                      -->
+<!--   3. Ouvrir Gmail avec l'email déjà prêt (mailto:)          -->
+<!--   4. Afficher un résumé de confirmation sur la page          -->
+<!--   5. Cacher l'adresse email (pas visible dans le HTML)       -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderTeam - Réservation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ======================================================== -->
+    <!-- HEADER : identique sur toutes les pages                  -->
+    <!-- ======================================================== -->
+    <div class="header">
+        <h1>🌍 WanderTeam</h1>
+        <p>Partons à l'aventure ensemble — depuis Kinshasa, vers le monde entier !</p>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- MENU : Navigation identique sur toutes les pages         -->
+    <!-- ======================================================== -->
+    <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="conseils.html">Conseils</a>
+        <a href="equipe.html">Équipe</a>
+        <a href="contact.html">Contact</a>
+        <a href="a-propos.html">À propos</a>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- CONTENU PRINCIPAL : Formulaire de réservation            -->
+    <!-- ======================================================== -->
+    <div class="contenu">
+
+        <h2>🛫 Réserve ton voyage depuis Kinshasa</h2>
+
+        <!-- Introduction enrichie -->
+        <p>
+            Tu as trouvé une destination qui te fait rêver sur notre page
+            <a href="destinations.html">Destinations</a> ? Parfait !
+            Remplis ce formulaire avec toutes les informations sur ton voyage idéal.
+            Notre équipe WanderTeam reçoit ta demande directement par email,
+            analyse ta situation et te prépare un <b>devis personnalisé</b>
+            avec le meilleur vol, l'hébergement adapté à ton budget et les
+            activités recommandées — tout ça <b>dans les 48 heures</b>.
+        </p>
+
+        <p>
+            Ce service est <b>gratuit et sans engagement.</b> Tu reçois le devis,
+            tu regardes, et tu décides. Aucune carte bancaire n'est demandée à ce stade.
+        </p>
+
+
+        <!-- ================================================== -->
+        <!-- FORMULAIRE DE RÉSERVATION                          -->
+        <!--                                                    -->
+        <!-- IMPORTANT : ce formulaire N'utilise PAS "action"  -->
+        <!-- ni "method=post" pour envoyer à un serveur.        -->
+        <!-- À la place, JavaScript intercepte le clic sur     -->
+        <!-- le bouton et ouvre Gmail avec les infos remplies. -->
+        <!-- C'est une technique adaptée aux sites statiques   -->
+        <!-- (sans serveur) comme le nôtre.                    -->
+        <!-- ================================================== -->
+        <div id="formulaire-reservation">
+
+            <!-- Champ 1 : Prénom du voyageur -->
+            <div class="form-ligne">
+                <label for="prenom">👤 Ton prénom :</label><br>
+                <!-- "id" = identifiant unique du champ.          -->
+                <!-- JavaScript utilise cet id pour lire la valeur-->
+                <!-- "placeholder" = texte gris d'exemple dans    -->
+                <!-- le champ, qui disparaît quand on tape dedans -->
+                <input type="text" id="prenom" placeholder="Ex : Moise, Alice, Samuel...">
+            </div>
+
+            <!-- Champ 2 : Destination choisie -->
+            <div class="form-ligne">
+                <label for="destination">✈️ Destination choisie :</label><br>
+                <!-- <select> = menu déroulant avec des options    -->
+                <!-- Le visiteur choisit parmi les destinations    -->
+                <!-- listées sur la page Destinations              -->
+                <select id="destination">
+                    <optgroup label="🌍 Afrique">
+                        <option value="Nairobi, Kenya">🇰🇪 Nairobi — Kenya (~350 $)</option>
+                        <option value="Johannesburg, Afrique du Sud">🇿🇦 Johannesburg — Afrique du Sud (~450 $)</option>
+                        <option value="Addis-Abeba, Éthiopie">🇪🇹 Addis-Abeba — Éthiopie (~380 $)</option>
+                        <option value="Zanzibar, Tanzanie">🇹🇿 Zanzibar — Tanzanie (~500 $)</option>
+                        <option value="Kigali, Rwanda">🇷🇼 Kigali — Rwanda (~300 $)</option>
+                        <option value="Dakar, Sénégal">🇸🇳 Dakar — Sénégal (~550 $)</option>
+                        <option value="Marrakech, Maroc">🇲🇦 Marrakech — Maroc (~750 $)</option>
+                        <option value="Accra, Ghana">🇬🇭 Accra — Ghana (~480 $)</option>
+                        <option value="Abidjan, Côte d'Ivoire">🇨🇮 Abidjan — Côte d'Ivoire (~500 $)</option>
+                        <option value="Le Caire, Égypte">🇪🇬 Le Caire — Égypte (~465 $)</option>
+                    </optgroup>
+                    <optgroup label="🇪🇺 Europe">
+                        <option value="Paris, France">🇫🇷 Paris — France (~1 100 $)</option>
+                        <option value="Bruxelles, Belgique">🇧🇪 Bruxelles — Belgique (~1 000 $)</option>
+                        <option value="Lisbonne, Portugal">🇵🇹 Lisbonne — Portugal (~1 050 $)</option>
+                        <option value="Rome, Italie">🇮🇹 Rome — Italie (~1 080 $)</option>
+                        <option value="Istanbul, Turquie">🇹🇷 Istanbul — Turquie (~963 $)</option>
+                        <option value="Athènes, Grèce">🇬🇷 Athènes — Grèce (~1 042 $)</option>
+                        <option value="Madrid, Espagne">🇪🇸 Madrid — Espagne (~1 100 $)</option>
+                    </optgroup>
+                    <optgroup label="🌏 Moyen-Orient et Asie">
+                        <option value="Dubaï, Émirats Arabes Unis">🇦🇪 Dubaï — Émirats (~600 $)</option>
+                        <option value="Mumbai, Inde">🇮🇳 Mumbai — Inde (~900 $)</option>
+                        <option value="Guangzhou, Chine">🇨🇳 Guangzhou — Chine (~1 500 $)</option>
+                        <option value="Bangkok, Thaïlande">🇹🇭 Bangkok — Thaïlande (~1 200 $)</option>
+                        <option value="Hanoï, Vietnam">🇻🇳 Hanoï — Vietnam (~1 300 $)</option>
+                        <option value="Tokyo, Japon">🇯🇵 Tokyo — Japon (~1 800 $)</option>
+                    </optgroup>
+                    <optgroup label="🌎 Amériques">
+                        <option value="New York, États-Unis">🇺🇸 New York — États-Unis (~1 800 $)</option>
+                        <option value="São Paulo, Brésil">🇧🇷 São Paulo — Brésil (~1 600 $)</option>
+                        <option value="Buenos Aires, Argentine">🇦🇷 Buenos Aires — Argentine (~1 700 $)</option>
+                    </optgroup>
+                    <option value="Autre destination (à préciser dans le message)">🌐 Autre destination...</option>
+                </select>
+            </div>
+
+            <!-- Champ 3 : Date de départ -->
+            <div class="form-ligne">
+                <label for="date-depart">📅 Date de départ souhaitée :</label><br>
+                <!-- "type=date" affiche un calendrier pour choisir-->
+                <!-- la date facilement, sans taper à la main      -->
+                <input type="date" id="date-depart">
+            </div>
+
+            <!-- Champ 4 : Date de retour -->
+            <div class="form-ligne">
+                <label for="date-retour">📅 Date de retour souhaitée :</label><br>
+                <input type="date" id="date-retour">
+            </div>
+
+            <!-- Champ 5 : Nombre de voyageurs -->
+            <div class="form-ligne">
+                <label for="voyageurs">👥 Nombre de voyageurs :</label><br>
+                <select id="voyageurs">
+                    <option value="1 personne (solo)">1 personne — Voyage solo</option>
+                    <option value="2 personnes (couple ou amis)">2 personnes — Couple ou amis</option>
+                    <option value="3 personnes">3 personnes</option>
+                    <option value="4 personnes">4 personnes</option>
+                    <option value="5 personnes ou plus (groupe)">5 personnes ou plus — Groupe</option>
+                    <option value="Famille avec enfants">Famille avec enfants</option>
+                </select>
+            </div>
+
+            <!-- Champ 6 : Classe de vol -->
+            <div class="form-ligne">
+                <label for="classe">🪑 Classe de vol préférée :</label><br>
+                <select id="classe">
+                    <option value="Économique (la moins chère)">Économique — La plus abordable</option>
+                    <option value="Économique Premium">Économique Premium — Un peu plus de confort</option>
+                    <option value="Affaires (Business)">Affaires (Business) — Grand confort</option>
+                    <option value="Première classe">Première classe — Le luxe total</option>
+                </select>
+            </div>
+
+            <!-- Champ 7 : Type d'hébergement -->
+            <div class="form-ligne">
+                <label for="hebergement">🏨 Type d'hébergement souhaité :</label><br>
+                <select id="hebergement">
+                    <option value="Auberge de jeunesse (budget)">Auberge de jeunesse — Budget serré</option>
+                    <option value="Hôtel 2 étoiles">Hôtel 2 étoiles — Simple et propre</option>
+                    <option value="Hôtel 3 étoiles">Hôtel 3 étoiles — Confortable</option>
+                    <option value="Hôtel 4 étoiles">Hôtel 4 étoiles — Haut de gamme</option>
+                    <option value="Hôtel 5 étoiles">Hôtel 5 étoiles — Luxe</option>
+                    <option value="Location Airbnb / appartement">Location Airbnb / Appartement</option>
+                </select>
+            </div>
+
+            <!-- Champ 8 : Activités -->
+            <div class="form-ligne">
+                <label>🎯 Activités souhaitées (coche tout ce qui t'intéresse) :</label><br><br>
+                <!-- Les cases à cocher (checkbox) permettent de   -->
+                <!-- sélectionner plusieurs options à la fois      -->
+                <input type="checkbox" id="act1"> <label for="act1">🏛️ Visites guidées et tourisme culturel</label><br><br>
+                <input type="checkbox" id="act2"> <label for="act2">🌿 Excursions en nature et safaris</label><br><br>
+                <input type="checkbox" id="act3"> <label for="act3">🍽️ Gastronomie locale et restaurants</label><br><br>
+                <input type="checkbox" id="act4"> <label for="act4">🏄 Sport, aventure et activités extrêmes</label><br><br>
+                <input type="checkbox" id="act5"> <label for="act5">🛍️ Shopping et marchés locaux</label><br><br>
+                <input type="checkbox" id="act6"> <label for="act6">🧖 Détente, spa et plage</label><br><br>
+                <input type="checkbox" id="act7"> <label for="act7">📸 Photographie et découverte urbaine</label>
+            </div>
+
+            <!-- Champ 9 : Budget maximum -->
+            <div class="form-ligne">
+                <label for="budget">💵 Budget maximum total (en dollars $) :</label><br>
+                <select id="budget">
+                    <option value="moins de 500 $">Moins de 500 $ — Très petit budget</option>
+                    <option value="500 $ à 1 000 $">500 $ à 1 000 $ — Budget moyen</option>
+                    <option value="1 000 $ à 2 000 $">1 000 $ à 2 000 $ — Budget confortable</option>
+                    <option value="2 000 $ à 3 500 $">2 000 $ à 3 500 $ — Budget généreux</option>
+                    <option value="plus de 3 500 $">Plus de 3 500 $ — Pas de limite</option>
+                </select>
+            </div>
+
+            <!-- Champ 10 : Demandes spéciales -->
+            <div class="form-ligne">
+                <label for="message">💬 Demandes spéciales ou informations supplémentaires :</label><br>
+                <!-- <textarea> = grande zone de texte libre       -->
+                <!-- rows="5" = hauteur de 5 lignes par défaut     -->
+                <textarea id="message" rows="5"
+                    placeholder="Ex : j'ai une allergie alimentaire, je voyage avec un bébé de 8 mois, je préfère les hôtels proches du centre-ville, j'ai un visa Schengen valide, etc."></textarea>
+            </div>
+
+            <!-- Bouton d'envoi -->
+            <!-- "onclick=envoyerReservation()" = quand on clique  -->
+            <!-- sur ce bouton, JavaScript appelle la fonction      -->
+            <!-- "envoyerReservation" définie plus bas              -->
+            <br>
+            <button class="bouton-envoyer" onclick="envoyerReservation()">
+                📨 Envoyer ma demande de devis
+            </button>
+
+        </div>
+        <!-- Fin du formulaire -->
+
+
+        <!-- ================================================== -->
+        <!-- BOÎTE DE CONFIRMATION (cachée par défaut)          -->
+        <!-- Cette boîte est INVISIBLE au départ.               -->
+        <!-- JavaScript l'affiche après l'envoi du formulaire.  -->
+        <!-- "id=confirmation" permet à JS de la trouver.       -->
+        <!-- ================================================== -->
+        <div class="message-confirmation" id="confirmation">
+            <!-- Le contenu sera rempli dynamiquement par JS -->
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- ENCADRÉ : Comment ça marche ?                      -->
+        <!-- ================================================== -->
+        <div class="encadre">
+            <h3>ℹ️ Comment fonctionne notre service de réservation ?</h3>
+            <p>
+                <b>Étape 1 :</b> Tu remplis ce formulaire avec ta destination,
+                tes dates, le nombre de voyageurs et ton budget.<br><br>
+                <b>Étape 2 :</b> En cliquant sur "Envoyer", Gmail s'ouvre
+                automatiquement avec toutes tes informations déjà rédigées
+                dans l'email. Tu n'as plus qu'à appuyer sur "Envoyer" dans Gmail.<br><br>
+                <b>Étape 3 :</b> Notre équipe reçoit ta demande et l'analyse
+                en détail pour trouver les meilleures options disponibles.<br><br>
+                <b>Étape 4 :</b> Dans les <b>48 heures</b>, tu reçois un devis
+                personnalisé par email avec les prix réels, les compagnies
+                aériennes recommandées et les hébergements adaptés à ton budget.<br><br>
+                <b>Étape 5 :</b> Si le devis te convient, on t'accompagne
+                dans les démarches pour finaliser ta réservation. Aucune
+                surprise, aucun frais caché.
+            </p>
+        </div>
+
+    </div>
+    <!-- Fin du contenu principal -->
+
+
+    <!-- ======================================================== -->
+    <!-- FOOTER : identique sur toutes les pages                  -->
+    <!-- ======================================================== -->
+    <div class="footer">
+        <p>© 2026 WanderTeam — Destinations de voyage, choix et réservations</p>
+        <p>Fait avec ❤️ par les étudiants de l'UNIKIN — Promotion AIA</p>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- JAVASCRIPT : Le code qui donne de l'intelligence à la page-->
+    <!--                                                          -->
+    <!-- On met le JS tout en bas, APRÈS le HTML.                 -->
+    <!-- Pourquoi ? Pour que la page charge d'abord, ensuite JS.  -->
+    <!--                                                          -->
+    <!-- Ce que fait ce code JavaScript :                         -->
+    <!-- 1. Lire les valeurs de chaque champ du formulaire        -->
+    <!-- 2. Récupérer les activités cochées                       -->
+    <!-- 3. Construire un email complet avec toutes ces infos     -->
+    <!-- 4. Ouvrir Gmail avec mailto: (adresse cachée dans JS,    -->
+    <!--    pas visible dans le HTML = plus sécurisé)             -->
+    <!-- 5. Afficher un résumé vert de confirmation sur la page   -->
+    <!-- ======================================================== -->
+    <!-- Lien vers le fichier JavaScript séparé -->
+    <script src="js/script.js"></script>
+<!-- Fin du JavaScript -->
+
+</body>
+</html>
+

@@ -1,0 +1,384 @@
+<!-- ============================================================ -->
+<!-- PAGE ÉQUIPE - WANDERTEAM                                     -->
+<!-- Fichier : equipe.html                                        -->
+<!-- Description : Présentation des 9 membres de l'équipe        -->
+<!--               WanderTeam avec leur nom, leur rôle dans le   -->
+<!--               projet, et un bouton pour voir leur photo.     -->
+<!--                                                              -->
+<!-- JAVASCRIPT utilisé ici :                                     -->
+<!--   Quand on clique sur "Voir ma photo", JavaScript affiche   -->
+<!--   l'image du membre juste en dessous du bouton.             -->
+<!--   Si on clique à nouveau, la photo se cache (toggle).       -->
+<!--   C'est simple, visible et facile à expliquer au jury !     -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderTeam - Notre Équipe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ======================================================== -->
+    <!-- HEADER : identique sur toutes les pages                  -->
+    <!-- ======================================================== -->
+    <div class="header">
+        <h1>🌍 WanderTeam</h1>
+        <p>Partons à l'aventure ensemble — depuis Kinshasa, vers le monde entier !</p>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- MENU : Navigation identique sur toutes les pages         -->
+    <!-- ======================================================== -->
+    <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="conseils.html">Conseils</a>
+        <a href="equipe.html">Équipe</a>
+        <a href="contact.html">Contact</a>
+        <a href="a-propos.html">À propos</a>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- CONTENU PRINCIPAL : Présentation de l'équipe             -->
+    <!-- ======================================================== -->
+    <div class="contenu">
+
+        <h2>👥 L'équipe WanderTeam</h2>
+
+        <!-- Introduction enrichie -->
+        <p>
+            Derrière chaque site web, il y a des hommes et des femmes qui
+            ont travaillé dur pour le créer. WanderTeam c'est une équipe de
+            <b>9 étudiants de l'UNIKIN</b>, tous débutants en programmation web,
+            qui ont décidé de relever le défi ensemble. Chacun a apporté
+            ses idées, son énergie et sa passion pour rendre ce projet vivant.
+        </p>
+        <p>
+            Ce site sur les destinations de voyage et les réservations depuis
+            Kinshasa est notre premier grand projet web collectif. On a appris
+            HTML, CSS et JavaScript ensemble, on a cherché les vraies informations
+            sur les prix des billets d'avion, on a rédigé les textes, créé les
+            formulaires et organisé les pages. <b>Ce projet, c'est 100% notre travail.</b>
+        </p>
+        <p>
+            Clique sur le bouton <b>"Voir ma photo"</b> de chaque membre
+            pour voir son visage !
+        </p>
+
+
+        <!-- ================================================== -->
+        <!-- GRILLE DES MEMBRES                                 -->
+        <!-- "grille-membres" = la grille définie dans style.css -->
+        <!-- Elle affiche 3 cartes par ligne sur grand écran,   -->
+        <!-- 2 sur tablette, et 1 par ligne sur téléphone.      -->
+        <!-- ================================================== -->
+        <div class="grille-membres">
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 1 : VUAMISA MAWESI Moise               -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <!-- Numéro du membre -->
+                <div class="numero">01</div>
+
+                <!-- Nom complet du membre -->
+                <h3>VUAMISA MAWESI Moise</h3>
+
+                <!-- Rôle dans le projet -->
+                <p class="role">
+                    Chef de projet & Développeur principal
+                </p>
+
+                <!-- Description enrichie -->
+                <p>
+                    Moise est le leader de l'équipe. Il a coordonné le travail
+                    de chacun, géré le planning et s'est assuré que toutes les
+                    pages soient cohérentes. Il a aussi développé la partie
+                    JavaScript du site — les formulaires et les boutons interactifs.
+                </p>
+
+                <!-- Bouton pour afficher la photo -->
+                <!-- "onclick=afficherPhoto('photo-1','btn-1')" :         -->
+                <!-- quand on clique, JS appelle la fonction afficherPhoto -->
+                <!-- avec l'id de la zone photo et l'id du bouton         -->
+                <button class="btn-photo" id="btn-1"
+                    onclick="afficherPhoto('photo-1', 'btn-1')">
+                    📸 Voir ma photo
+                </button>
+
+                <!-- Zone cachée où la photo apparaît après le clic -->
+                <!-- "id=photo-1" permet à JS de trouver cette zone  -->
+                <!-- "display:none" dans le CSS la cache au départ   -->
+                <div class="photo-membre" id="photo-1">
+                    <!-- Le nom du fichier image correspond au membre -->
+                    <img src="images/moise.jpg" alt="Photo de VUAMISA MAWESI Moise">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 2 : MPUNGA MPUNGA Judichaël            -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">02</div>
+                <h3>MPUNGA MPUNGA Judichaël</h3>
+                <p class="role">
+                    Responsable des destinations & Recherche
+                </p>
+                <p>
+                    Judichaël a effectué toutes les recherches sur les
+                    destinations de voyage et les prix des billets depuis
+                    Kinshasa. Il a compilé les informations sur les 26 pays
+                    listés dans le tableau des destinations et vérifié
+                    l'exactitude des tarifs.
+                </p>
+                <button class="btn-photo" id="btn-2"
+                    onclick="afficherPhoto('photo-2', 'btn-2')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-2">
+                    <img src="images/judichaël.jpg" alt="Photo de MPUNGA MPUNGA Judichaël">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 3 : SAMOTE KENSEKE Samuel              -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">03</div>
+                <h3>SAMOTE KENSEKE Samuel</h3>
+                <p class="role">
+                    Développeur HTML & Structure des pages
+                </p>
+                <p>
+                    Samuel s'est occupé de la structure HTML de toutes les
+                    pages du site. Il a mis en place les balises, organisé
+                    les sections, créé les tableaux et veillé à ce que le
+                    code soit propre et bien commenté pour que tout le monde
+                    puisse le comprendre.
+                </p>
+                <button class="btn-photo" id="btn-3"
+                    onclick="afficherPhoto('photo-3', 'btn-3')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-3">
+                    <img src="images/samuel.jpg" alt="Photo de SAMOTE KENSEKE Samuel">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 4 : KASONGO NSELE Espoir               -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">04</div>
+                <h3>KASONGO NSELE Espoir</h3>
+                <p class="role">
+                    Responsable CSS & Design visuel
+                </p>
+                <p>
+                    Espoir a pris en charge toute la partie visuelle du site.
+                    C'est lui qui a choisi les couleurs bleues de WanderTeam,
+                    défini les styles des boutons, des tableaux et des cartes
+                    membres, et s'est assuré que le site soit beau et lisible
+                    sur tous les écrans — ordinateur, tablette et téléphone.
+                </p>
+                <button class="btn-photo" id="btn-4"
+                    onclick="afficherPhoto('photo-4', 'btn-4')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-4">
+                    <img src="images/espoir.jpg" alt="Photo de KASONGO NSELE Espoir">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 5 : MBONGA MAKIZALA Alice              -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">05</div>
+                <h3>MBONGA MAKIZALA Alice</h3>
+                <p class="role">
+                    Rédactrice de contenu & Conseils voyage
+                </p>
+                <p>
+                    Alice a rédigé les textes du site — les descriptions des
+                    destinations, les conseils de voyage, les textes de la page
+                    d'accueil et les informations pratiques. Elle a veillé à ce
+                    que le contenu soit clair, accessible et adapté aux voyageurs
+                    débutants qui partent depuis Kinshasa.
+                </p>
+                <button class="btn-photo" id="btn-5"
+                    onclick="afficherPhoto('photo-5', 'btn-5')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-5">
+                    <img src="images/alice.jpg" alt="Photo de MBONGA MAKIZALA Alice">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 6 : KEMBO Stéphanie                    -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">06</div>
+                <h3>KEMBO Stéphanie</h3>
+                <p class="role">
+                    Responsable formulaires & Page contact
+                </p>
+                <p>
+                    Stéphanie a développé et testé les formulaires de contact
+                    et de réservation. Elle a vérifié que chaque champ fonctionnait
+                    correctement, que les messages d'erreur s'affichaient au bon
+                    moment et que l'email envoyé via Gmail contenait toutes les
+                    informations nécessaires pour l'équipe.
+                </p>
+                <button class="btn-photo" id="btn-6"
+                    onclick="afficherPhoto('photo-6', 'btn-6')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-6">
+                    <img src="images/stéphanie.jpg" alt="Photo de KEMBO Stéphanie">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 7 : BILEMBO ABELI Emanuel              -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">07</div>
+                <h3>BILEMBO ABELI Emanuel</h3>
+                <p class="role">
+                    Responsable images & Médias
+                </p>
+                <p>
+                    Emanuel a sélectionné et organisé toutes les images du site —
+                    les photos des destinations, les images d'avion pour l'arrière-plan
+                    du header, les photos des membres de l'équipe. Il a aussi
+                    veillé à ce que toutes les images soient optimisées pour
+                    ne pas ralentir le chargement du site.
+                </p>
+                <button class="btn-photo" id="btn-7"
+                    onclick="afficherPhoto('photo-7', 'btn-7')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-7">
+                    <img src="images/emanuel.jpg" alt="Photo de BILEMBO ABELI Emanuel">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 8 : MULAMBA KABEYA Ally                -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">08</div>
+                <h3>MULAMBA KABEYA Ally</h3>
+                <p class="role">
+                    Responsable tests & Qualité du site
+                </p>
+                <p>
+                    Ally a testé toutes les pages du site sur différents
+                    appareils — ordinateur, téléphone et tablette. Il a vérifié
+                    que tous les liens fonctionnent, que les images s'affichent
+                    correctement, que les formulaires envoient bien les emails
+                    et que le site s'affiche correctement sur mobile.
+                </p>
+                <button class="btn-photo" id="btn-8"
+                    onclick="afficherPhoto('photo-8', 'btn-8')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-8">
+                    <img src="images/ally.jpg" alt="Photo de MULAMBA KABEYA Ally">
+                </div>
+            </div>
+
+
+            <!-- ============================================== -->
+            <!-- MEMBRE 9 : MABENGI NGITUKA Christelle         -->
+            <!-- ============================================== -->
+            <div class="carte-membre">
+                <div class="numero">09</div>
+                <h3>MABENGI NGITUKA Christelle</h3>
+                <p class="role">
+                    Responsable page À propos & Présentation
+                </p>
+                <p>
+                    Christelle a rédigé et développé la page "À propos"
+                    qui présente l'histoire du projet, les objectifs de
+                    WanderTeam et la vision de l'équipe. Elle a aussi préparé
+                    la présentation orale du projet pour la défense et aidé
+                    à harmoniser les textes sur toutes les pages du site.
+                </p>
+                <button class="btn-photo" id="btn-9"
+                    onclick="afficherPhoto('photo-9', 'btn-9')">
+                    📸 Voir ma photo
+                </button>
+                <div class="photo-membre" id="photo-9">
+                    <img src="images/christelle.jpg" alt="Photo de MABENGI NGITUKA Christelle">
+                </div>
+            </div>
+
+        </div>
+        <!-- Fin de la grille des membres -->
+
+
+        <!-- ================================================== -->
+        <!-- ENCADRÉ : Remerciements                            -->
+        <!-- ================================================== -->
+        <div class="encadre">
+            <h3>🙏 Remerciements</h3>
+            <p>
+                L'équipe WanderTeam tient à remercier chaleureusement
+                <b>nos professeurs de l'UNIKIN</b> pour leur encadrement
+                et leurs précieux conseils tout au long de ce projet.
+                Ce travail a été une véritable aventure d'apprentissage —
+                on a découvert HTML, CSS et JavaScript ensemble, on a fait
+                des erreurs, on a cherché des solutions, et on a progressé
+                chaque jour. <b>Merci à tous ceux qui ont cru en nous !</b>
+            </p>
+        </div>
+
+    </div>
+    <!-- Fin du contenu principal -->
+
+
+    <!-- ======================================================== -->
+    <!-- FOOTER : identique sur toutes les pages                  -->
+    <!-- ======================================================== -->
+    <div class="footer">
+        <p>© 2026 WanderTeam — Destinations de voyage, choix et réservations</p>
+        <p>Fait avec ❤️ par les étudiants de l'UNIKIN — Promotion AIA</p>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- JAVASCRIPT : Bouton "Voir ma photo"                      -->
+    <!--                                                          -->
+    <!-- UNE SEULE FONCTION pour tous les 9 membres.             -->
+    <!-- Elle prend 2 paramètres :                               -->
+    <!--   - idPhoto : l'id de la zone photo à afficher/cacher   -->
+    <!--   - idBouton : l'id du bouton pour changer son texte    -->
+    <!--                                                          -->
+    <!-- Fonctionnement :                                         -->
+    <!-- 1. JavaScript cherche la div photo avec getElementById   -->
+    <!-- 2. Si elle est cachée (display=none), il l'affiche      -->
+    <!-- 3. Si elle est visible, il la cache (toggle = bascule)  -->
+    <!-- 4. Le texte du bouton change aussi selon l'état          -->
+    <!-- ======================================================== -->
+    <!-- Lien vers le fichier JavaScript séparé -->
+    <script src="js/script.js"></script>
+<!-- Fin du JavaScript -->
+
+</body>
+</html>
+

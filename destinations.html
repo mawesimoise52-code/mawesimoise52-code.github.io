@@ -1,0 +1,500 @@
+<!-- ============================================================ -->
+<!-- PAGE DESTINATIONS - WANDERTEAM                               -->
+<!-- Fichier : destinations.html                                  -->
+<!-- Description : Liste complète des destinations de voyage      -->
+<!--               depuis Kinshasa (RDC) avec les prix des        -->
+<!--               billets d'avion aller-retour en dollars ($).   -->
+<!--               Les prix sont des estimations basées sur des   -->
+<!--               recherches réelles (Ethiopian Airlines,        -->
+<!--               Kenya Airways, Air France, etc.)               -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport : indispensable pour que la page s'adapte       -->
+    <!-- correctement sur téléphone et tablette                   -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderTeam - Destinations</title>
+    <!-- Lien vers la feuille de style commune à tout le site     -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ======================================================== -->
+    <!-- HEADER : En-tête identique sur toutes les pages          -->
+    <!-- L'image d'avion en arrière-plan vient du fichier CSS     -->
+    <!-- ======================================================== -->
+    <div class="header">
+        <h1>🌍 WanderTeam</h1>
+        <p>Partons à l'aventure ensemble — depuis Kinshasa, vers le monde entier !</p>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- MENU : Navigation identique sur toutes les pages         -->
+    <!-- ======================================================== -->
+    <div class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="conseils.html">Conseils</a>
+        <a href="equipe.html">Équipe</a>
+        <a href="contact.html">Contact</a>
+        <a href="a-propos.html">À propos</a>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- CONTENU PRINCIPAL : Tableau des destinations             -->
+    <!-- ======================================================== -->
+    <div class="contenu">
+
+        <h2>✈️ Nos destinations depuis Kinshasa</h2>
+
+        <!-- Introduction enrichie -->
+        <p>
+            Tu veux voyager depuis Kinshasa mais tu ne sais pas combien ça coûte
+            ni où aller ? Tu es au bon endroit. WanderTeam a rassemblé pour toi
+            une liste de <b>plus de 25 destinations dans le monde entier</b>,
+            avec les prix réels des billets d'avion aller-retour au départ de
+            l'aéroport international de N'Djili (code IATA : <b>FIH</b>).
+        </p>
+        <p>
+            Les prix indiqués sont des <b>estimations en dollars américains ($)</b>
+            basées sur des recherches effectuées sur Ethiopian Airlines, Kenya Airways,
+            Air France, Brussels Airlines et Qatar Airways. Les tarifs peuvent varier
+            selon la saison, la date de réservation et la compagnie choisie.
+            <b>Réserve toujours 2 à 3 mois à l'avance pour avoir le meilleur prix !</b>
+        </p>
+
+        <!-- Encadré d'information sur la lecture du tableau      -->
+        <div class="encadre">
+            <h3>📌 Comment lire ce tableau ?</h3>
+            <p>
+                • <b>Prix A/R</b> = Prix Aller-Retour en classe économique depuis Kinshasa<br>
+                • <b>Durée vol</b> = Durée approximative du trajet (avec escales)<br>
+                • <b>Budget/jour</b> = Ce que tu dépenses sur place par jour (hôtel + repas + transports)<br>
+                • <b>Note</b> = Notre appréciation de la destination pour les voyageurs congolais
+            </p>
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- TABLEAU AFRIQUE : Destinations africaines          -->
+        <!-- On commence par l'Afrique car c'est le continent   -->
+        <!-- le plus accessible depuis Kinshasa en prix et durée-->
+        <!-- ================================================== -->
+        <h3>🌍 Afrique — Les destinations proches</h3>
+        <p>
+            L'Afrique est le continent le plus accessible depuis Kinshasa.
+            Les vols sont moins chers, plus courts, et tu n'as souvent pas besoin
+            de visa compliqué. Parfait pour un premier voyage !
+        </p>
+
+        <!-- <table> = tableau HTML                               -->
+        <!-- border-collapse dans le CSS fusionne les bordures   -->
+        <table>
+            <tr>
+                <!-- En-tête du tableau : titres des colonnes    -->
+                <th>🌍 Pays</th>
+                <th>🏙️ Ville</th>
+                <th>💰 Prix A/R ($)</th>
+                <th>⏱️ Durée vol</th>
+                <th>💵 Budget/jour</th>
+                <th>⭐ Note</th>
+            </tr>
+
+            <!-- Ligne 1 : Kenya -->
+            <tr>
+                <td>🇰🇪 Kenya</td>
+                <td>Nairobi</td>
+                <td>~350 $</td>
+                <td>3h30 direct</td>
+                <td>40 - 80 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 2 : Afrique du Sud -->
+            <tr>
+                <td>🇿🇦 Afrique du Sud</td>
+                <td>Johannesburg</td>
+                <td>~450 $</td>
+                <td>3h50 direct</td>
+                <td>50 - 100 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 3 : Éthiopie -->
+            <tr>
+                <td>🇪🇹 Éthiopie</td>
+                <td>Addis-Abeba</td>
+                <td>~380 $</td>
+                <td>4h avec escale</td>
+                <td>30 - 60 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 4 : Tanzanie -->
+            <tr>
+                <td>🇹🇿 Tanzanie</td>
+                <td>Zanzibar</td>
+                <td>~500 $</td>
+                <td>5h avec escale</td>
+                <td>45 - 90 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 5 : Rwanda -->
+            <tr>
+                <td>🇷🇼 Rwanda</td>
+                <td>Kigali</td>
+                <td>~300 $</td>
+                <td>2h direct</td>
+                <td>40 - 75 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 6 : Sénégal -->
+            <tr>
+                <td>🇸🇳 Sénégal</td>
+                <td>Dakar</td>
+                <td>~550 $</td>
+                <td>7h avec escale</td>
+                <td>35 - 70 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 7 : Maroc -->
+            <tr>
+                <td>🇲🇦 Maroc</td>
+                <td>Marrakech</td>
+                <td>~750 $</td>
+                <td>8h avec escale</td>
+                <td>40 - 80 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 8 : Ghana -->
+            <tr>
+                <td>🇬🇭 Ghana</td>
+                <td>Accra</td>
+                <td>~480 $</td>
+                <td>5h avec escale</td>
+                <td>35 - 65 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 9 : Côte d'Ivoire -->
+            <tr>
+                <td>🇨🇮 Côte d'Ivoire</td>
+                <td>Abidjan</td>
+                <td>~500 $</td>
+                <td>5h avec escale</td>
+                <td>40 - 80 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 10 : Égypte -->
+            <tr>
+                <td>🇪🇬 Égypte</td>
+                <td>Le Caire</td>
+                <td>~465 $</td>
+                <td>6h avec escale</td>
+                <td>30 - 60 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+        </table>
+
+
+        <!-- ================================================== -->
+        <!-- TABLEAU EUROPE : Destinations européennes          -->
+        <!-- L'Europe est plus chère mais très demandée.        -->
+        <!-- ================================================== -->
+        <h3>🇪🇺 Europe — Le rêve de beaucoup de voyageurs</h3>
+        <p>
+            L'Europe reste une destination phare pour les voyageurs congolais.
+            Les vols sont plus longs et plus chers depuis Kinshasa, mais l'expérience
+            est inoubliable. Préfère voyager hors saison (janvier à mars ou octobre
+            à novembre) pour trouver de meilleurs tarifs.
+        </p>
+
+        <table>
+            <tr>
+                <th>🌍 Pays</th>
+                <th>🏙️ Ville</th>
+                <th>💰 Prix A/R ($)</th>
+                <th>⏱️ Durée vol</th>
+                <th>💵 Budget/jour</th>
+                <th>⭐ Note</th>
+            </tr>
+
+            <!-- Ligne 1 : France -->
+            <tr>
+                <td>🇫🇷 France</td>
+                <td>Paris</td>
+                <td>~1 100 $</td>
+                <td>9h direct</td>
+                <td>80 - 150 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 2 : Belgique -->
+            <tr>
+                <td>🇧🇪 Belgique</td>
+                <td>Bruxelles</td>
+                <td>~1 000 $</td>
+                <td>9h direct</td>
+                <td>80 - 140 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 3 : Portugal -->
+            <tr>
+                <td>🇵🇹 Portugal</td>
+                <td>Lisbonne</td>
+                <td>~1 050 $</td>
+                <td>11h avec escale</td>
+                <td>60 - 110 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 4 : Italie -->
+            <tr>
+                <td>🇮🇹 Italie</td>
+                <td>Rome</td>
+                <td>~1 080 $</td>
+                <td>10h avec escale</td>
+                <td>70 - 130 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 5 : Turquie -->
+            <tr>
+                <td>🇹🇷 Turquie</td>
+                <td>Istanbul</td>
+                <td>~963 $</td>
+                <td>10h avec escale</td>
+                <td>40 - 80 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 6 : Grèce -->
+            <tr>
+                <td>🇬🇷 Grèce</td>
+                <td>Athènes</td>
+                <td>~1 042 $</td>
+                <td>11h avec escale</td>
+                <td>50 - 100 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 7 : Espagne -->
+            <tr>
+                <td>🇪🇸 Espagne</td>
+                <td>Madrid</td>
+                <td>~1 100 $</td>
+                <td>11h avec escale</td>
+                <td>60 - 110 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+        </table>
+
+
+        <!-- ================================================== -->
+        <!-- TABLEAU MOYEN-ORIENT ET ASIE                       -->
+        <!-- ================================================== -->
+        <h3>🌏 Moyen-Orient &amp; Asie — L'exotisme à portée de main</h3>
+        <p>
+            Dubaï est de loin la destination Moyen-Orient la plus populaire depuis
+            Kinshasa — vols réguliers, bon prix, et une ville impressionnante.
+            L'Asie est plus lointaine mais offre des expériences uniques pour
+            les voyageurs aventuriers.
+        </p>
+
+        <table>
+            <tr>
+                <th>🌍 Pays</th>
+                <th>🏙️ Ville</th>
+                <th>💰 Prix A/R ($)</th>
+                <th>⏱️ Durée vol</th>
+                <th>💵 Budget/jour</th>
+                <th>⭐ Note</th>
+            </tr>
+
+            <!-- Ligne 1 : Émirats Arabes Unis -->
+            <tr>
+                <td>🇦🇪 Émirats Arabes Unis</td>
+                <td>Dubaï</td>
+                <td>~600 $</td>
+                <td>8h avec escale</td>
+                <td>70 - 150 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 2 : Inde -->
+            <tr>
+                <td>🇮🇳 Inde</td>
+                <td>Mumbai</td>
+                <td>~900 $</td>
+                <td>11h avec escale</td>
+                <td>25 - 55 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 3 : Chine -->
+            <tr>
+                <td>🇨🇳 Chine</td>
+                <td>Guangzhou</td>
+                <td>~1 500 $</td>
+                <td>14h avec escale</td>
+                <td>40 - 80 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 4 : Thaïlande -->
+            <tr>
+                <td>🇹🇭 Thaïlande</td>
+                <td>Bangkok</td>
+                <td>~1 200 $</td>
+                <td>14h avec escale</td>
+                <td>30 - 60 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 5 : Vietnam -->
+            <tr>
+                <td>🇻🇳 Vietnam</td>
+                <td>Hanoï</td>
+                <td>~1 300 $</td>
+                <td>16h avec escale</td>
+                <td>25 - 50 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 6 : Japon -->
+            <tr>
+                <td>🇯🇵 Japon</td>
+                <td>Tokyo</td>
+                <td>~1 800 $</td>
+                <td>18h avec escale</td>
+                <td>80 - 150 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+        </table>
+
+
+        <!-- ================================================== -->
+        <!-- TABLEAU AMÉRIQUES                                   -->
+        <!-- ================================================== -->
+        <h3>🌎 Amériques — Les grandes traversées</h3>
+        <p>
+            Les destinations américaines sont les plus longues et les plus chères
+            depuis Kinshasa. Mais pour les grands rêveurs qui veulent voir New York,
+            São Paulo ou Buenos Aires — c'est une aventure qui vaut chaque dollar dépensé !
+        </p>
+
+        <table>
+            <tr>
+                <th>🌍 Pays</th>
+                <th>🏙️ Ville</th>
+                <th>💰 Prix A/R ($)</th>
+                <th>⏱️ Durée vol</th>
+                <th>💵 Budget/jour</th>
+                <th>⭐ Note</th>
+            </tr>
+
+            <!-- Ligne 1 : États-Unis -->
+            <tr>
+                <td>🇺🇸 États-Unis</td>
+                <td>New York</td>
+                <td>~1 800 $</td>
+                <td>20h avec escale</td>
+                <td>100 - 200 $</td>
+                <td>⭐⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 2 : Brésil -->
+            <tr>
+                <td>🇧🇷 Brésil</td>
+                <td>São Paulo</td>
+                <td>~1 600 $</td>
+                <td>16h avec escale</td>
+                <td>40 - 80 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+
+            <!-- Ligne 3 : Argentine -->
+            <tr>
+                <td>🇦🇷 Argentine</td>
+                <td>Buenos Aires</td>
+                <td>~1 700 $</td>
+                <td>18h avec escale</td>
+                <td>30 - 70 $</td>
+                <td>⭐⭐⭐⭐</td>
+            </tr>
+        </table>
+
+
+        <!-- ================================================== -->
+        <!-- IMAGE ET COUP DE COEUR                             -->
+        <!-- ================================================== -->
+        <div class="image-centre">
+            <img src="images/destinations.jpg" alt="Vue aérienne d'une destination de voyage">
+        </div>
+
+        <!-- ================================================== -->
+        <!-- SECTION COUP DE COEUR : Dubaï                      -->
+        <!-- ================================================== -->
+        <h3>🌴 Notre coup de cœur : Dubaï 🇦🇪</h3>
+
+        <p>
+            Si on devait recommander <b>une seule destination depuis Kinshasa</b>,
+            ce serait Dubaï. Et voici pourquoi : c'est la destination internationale
+            la plus accessible depuis l'aéroport de N'Djili, avec des vols réguliers
+            opérés par Kenya Airways et Ethiopian Airlines à partir de <b>600 $
+            aller-retour</b>. La ville est époustouflante — le Burj Khalifa, les souks
+            traditionnels, les plages du golfe Persique, les centres commerciaux
+            géants, et une cuisine du monde à tous les prix.
+        </p>
+
+        <p>
+            Dubaï est aussi une ville très sécurisée, très bien organisée, et
+            accueillante pour les voyageurs africains. Le visa se fait facilement
+            en ligne avant le départ. Pour un premier grand voyage international,
+            Dubaï est le choix parfait — moderne, accessible, et inoubliable.
+        </p>
+
+        <!-- Encadré avec les infos pratiques sur Dubaï          -->
+        <div class="encadre">
+            <h3>📋 Infos pratiques — Dubaï depuis Kinshasa</h3>
+            <p>✈️ <b>Compagnies :</b> Kenya Airways, Ethiopian Airlines, Qatar Airways</p>
+            <p>💰 <b>Prix A/R :</b> à partir de 600 $ (classe économique)</p>
+            <p>⏱️ <b>Durée :</b> environ 8 à 10 heures avec escale à Nairobi ou Addis-Abeba</p>
+            <p>🛂 <b>Visa :</b> visa en ligne (e-Visa) avant le départ, environ 90 $</p>
+            <p>🕌 <b>Monnaie :</b> Dirham émirati (AED) — 1 $ = environ 3,67 AED</p>
+            <p>🌡️ <b>Meilleure période :</b> octobre à avril (moins chaud, moins cher)</p>
+            <p>🏨 <b>Hébergement :</b> de 30 $ la nuit (auberge) à 500 $+ (hôtel 5 étoiles)</p>
+        </div>
+
+        <!-- Lien vers la réservation -->
+        <p>
+            💡 Tu veux réserver un voyage vers l'une de ces destinations ?
+            Remplis notre formulaire sur la page
+            <a href="reservation.html">Réservation</a> et on te prépare
+            un devis personnalisé dans les 48 heures !
+        </p>
+
+    </div>
+    <!-- Fin du contenu principal -->
+
+
+    <!-- ======================================================== -->
+    <!-- FOOTER : Pied de page identique sur toutes les pages     -->
+    <!-- ======================================================== -->
+    <div class="footer">
+        <p>© 2026 WanderTeam — Destinations de voyage, choix et réservations</p>
+        <p>Fait avec ❤️ par les étudiants de l'UNIKIN — Promotion AIA</p>
+    </div>
+
+</body>
+</html>
