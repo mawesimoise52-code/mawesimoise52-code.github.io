@@ -1,0 +1,755 @@
+/* =========================================================== */
+/* FEUILLE DE STYLE - WANDERTEAM                               */
+/* Fichier : style.css                                         */
+/* Description : Ce fichier CSS contrôle l'apparence de        */
+/*               TOUTES les pages du site WanderTeam.          */
+/*               Une seule feuille de style = cohérence        */
+/*               sur tout le site !                            */
+/* =========================================================== */
+
+
+/* ============================================================ */
+/* PARTIE 1 : STYLE DE BASE DU BODY (corps de la page)         */
+/* Le "body" c'est tout ce qu'on voit dans la page.            */
+/* C'est ici qu'on définit la police et la couleur de fond.    */
+/* ============================================================ */
+body {
+    /* Enlève les marges blanches que le navigateur met par défaut */
+    margin: 0;
+    padding: 0;
+
+    /* Police simple et lisible pour les débutants */
+    font-family: Arial, sans-serif;
+
+    /* Fond blanc propre */
+    background-color: #f0f4f8;
+
+    /* Couleur du texte principal (gris foncé, plus doux que le noir pur) */
+    color: #333333;
+
+    /* Espace entre les lignes de texte pour que ce soit plus facile à lire */
+    line-height: 1.6;
+}
+
+
+/* ============================================================ */
+/* PARTIE 2 : HEADER (en-tête du site)                         */
+/* Le header c'est la bande bleue en haut avec le titre        */
+/* "WanderTeam" et le slogan. Il apparaît sur toutes les pages.*/
+/* Ici on met une IMAGE D'AVION en arrière-plan !              */
+/* ============================================================ */
+.header {
+    /* Image d'avion en arrière-plan */
+    background-image: url('../images/avion.jpg');
+
+    /* L'image couvre tout le header sans se répéter */
+    background-size: cover;
+
+    /* L'image est centrée dans le header */
+    background-position: center;
+
+    /* Par-dessus l'image, on met un voile bleu semi-transparent
+       pour que le texte blanc reste lisible.
+       "linear-gradient" = dégradé de couleur
+       "rgba(44, 90, 160, 0.80)" = bleu à 80% d'opacité */
+    background-image:
+        linear-gradient(rgba(44, 90, 160, 0.82), rgba(26, 58, 110, 0.88)),
+        url('../images/avion.jpg');
+
+    /* Couleur de secours si l'image ne charge pas */
+    background-color: #2c5aa0;
+
+    /* Texte en blanc pour contraster avec le fond bleu */
+    color: white;
+
+    /* Centrer le texte horizontalement */
+    text-align: center;
+
+    /* Espace intérieur : haut/bas 40px, gauche/droite 20px */
+    padding: 40px 20px;
+
+    /* Ligne décorative en bas du header */
+    border-bottom: 5px solid #1a3a6e;
+}
+
+/* Titre principal du header (le grand "🌍 WanderTeam") */
+.header h1 {
+    /* Enlève la marge par défaut du h1 */
+    margin: 0;
+
+    /* Grande taille pour que ce soit bien visible */
+    font-size: 42px;
+
+    /* Légère ombre derrière le texte pour mieux le lire sur l'image */
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+
+    /* Espace en bas avant le slogan */
+    margin-bottom: 8px;
+}
+
+/* Slogan sous le titre ("Partons à l'aventure ensemble !") */
+.header p {
+    margin: 0;
+    font-size: 18px;
+
+    /* Ombre légère sur le slogan aussi */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+
+    /* Légèrement transparent pour faire plus élégant */
+    opacity: 0.92;
+}
+
+
+/* ============================================================ */
+/* PARTIE 3 : MENU DE NAVIGATION                               */
+/* Le menu c'est la barre avec les liens :                     */
+/* Accueil | Destinations | Réservation | Conseils | etc.      */
+/* Il est identique sur toutes les pages du site.              */
+/* ============================================================ */
+.menu {
+    /* Fond bleu moyen */
+    background-color: #3a7bd5;
+
+    /* Centrer les liens du menu */
+    text-align: center;
+
+    /* Espace intérieur */
+    padding: 8px 10px;
+
+    /* Ligne en bas du menu */
+    border-bottom: 3px solid #2c5aa0;
+
+    /* Permet au menu de bien s'adapter sur mobile */
+    flex-wrap: wrap;
+}
+
+/* Chaque lien dans le menu (ex: "Accueil", "Destinations"...) */
+.menu a {
+    /* Couleur blanche pour le texte des liens */
+    color: white;
+
+    /* Enlève le soulignement automatique des liens */
+    text-decoration: none;
+
+    /* Espace autour du texte de chaque lien */
+    padding: 10px 16px;
+
+    /* Petite marge entre les liens */
+    margin: 4px 2px;
+
+    /* "inline-block" = les liens se placent côte à côte
+       mais peuvent avoir une hauteur et largeur */
+    display: inline-block;
+
+    /* Taille du texte */
+    font-size: 14px;
+
+    /* Texte en gras */
+    font-weight: bold;
+
+    /* Coins légèrement arrondis */
+    border-radius: 5px;
+
+    /* Transition douce quand on passe la souris (effet hover) */
+    transition: background-color 0.2s;
+}
+
+/* Effet quand on passe la souris sur un lien du menu */
+.menu a:hover {
+    /* Fond bleu plus foncé au survol */
+    background-color: #1a3a6e;
+}
+
+
+/* ============================================================ */
+/* PARTIE 4 : CONTENU PRINCIPAL                                */
+/* C'est la grande boîte blanche au centre de la page          */
+/* qui contient tout le texte et les informations.             */
+/* ============================================================ */
+.contenu {
+    /* "max-width" = largeur maximum.                           */
+    /* Différence avec "width: 1300px" (l'ancienne version) :  */
+    /* - width: 1300px = toujours 1300px, même sur petit écran */
+    /* - max-width: 1200px = jamais plus de 1200px,            */
+    /*   mais peut rétrécir sur mobile. C'est responsive !     */
+    max-width: 1200px;
+
+    /* "auto" à gauche et droite = centrer la boîte */
+    margin: 30px auto;
+
+    /* Fond blanc pour la zone de contenu */
+    background-color: white;
+
+    /* Espace intérieur (entre le bord et le texte) */
+    padding: 35px 40px;
+
+    /* Bordure grise discrète */
+    border: 1px solid #d0d7e3;
+
+    /* Coins arrondis */
+    border-radius: 12px;
+
+    /* Ombre légère pour donner de la profondeur */
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Sur petit écran (téléphone), on réduit le padding */
+@media (max-width: 768px) {
+    /* "@media" = règle qui s'applique seulement si l'écran
+       est plus petit que 768px (taille d'une tablette/téléphone) */
+    .contenu {
+        margin: 15px;
+        padding: 20px;
+    }
+}
+
+/* Titre de niveau 2 dans le contenu (les grands titres de section) */
+.contenu h2 {
+    /* Couleur bleu foncé */
+    color: #2c5aa0;
+
+    /* Ligne décorative en bas du titre */
+    border-bottom: 2px solid #3a7bd5;
+
+    /* Espace sous le titre avant la ligne */
+    padding-bottom: 10px;
+
+    /* Taille du titre */
+    font-size: 26px;
+}
+
+/* Titre de niveau 3 dans le contenu (les sous-titres) */
+.contenu h3 {
+    /* Couleur bleu moyen */
+    color: #3a7bd5;
+
+    /* Espace en haut pour aérer */
+    margin-top: 28px;
+
+    font-size: 20px;
+}
+
+
+/* ============================================================ */
+/* PARTIE 5 : IMAGES CENTRÉES                                  */
+/* Quand on veut mettre une image au centre de la page,        */
+/* on la met dans une div avec la classe "image-centre".       */
+/* ============================================================ */
+.image-centre {
+    /* Centrer le contenu */
+    text-align: center;
+
+    /* Espace autour de l'image */
+    margin: 30px 0;
+}
+
+/* L'image elle-même à l'intérieur de image-centre */
+.image-centre img {
+    /* "max-width: 100%" = l'image ne dépasse jamais
+       la largeur de son conteneur (important pour mobile !) */
+    max-width: 100%;
+
+    /* Hauteur max pour ne pas avoir des images gigantesques */
+    max-height: 400px;
+
+    /* Bordure bleue autour de l'image */
+    border: 3px solid #3a7bd5;
+
+    /* Coins arrondis pour un look moderne */
+    border-radius: 12px;
+
+    /* Ombre légère sous l'image */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    /* L'objet-fit fait que l'image remplit bien son espace
+       sans être déformée */
+    object-fit: cover;
+}
+
+
+/* ============================================================ */
+/* PARTIE 6 : LISTES (ul = unordered list = liste à puces)    */
+/* Les listes avec des points (•) sur les pages du site.       */
+/* ============================================================ */
+ul {
+    /* Fond bleu très clair derrière la liste */
+    background-color: #eaf2fb;
+
+    /* Espace intérieur (40px à gauche pour laisser place aux puces) */
+    padding: 20px 20px 20px 42px;
+
+    /* Bordure bleue à gauche pour encadrer la liste */
+    border-left: 4px solid #3a7bd5;
+
+    /* Coins arrondis */
+    border-radius: 6px;
+}
+
+/* Chaque élément de la liste */
+li {
+    /* Espace entre chaque item de la liste */
+    margin-bottom: 10px;
+}
+
+
+/* ============================================================ */
+/* PARTIE 7 : TABLEAUX                                         */
+/* Les tableaux servent à afficher des données en colonnes,    */
+/* comme le tableau des destinations avec pays, ville, budget. */
+/* ============================================================ */
+table {
+    /* Le tableau prend toute la largeur disponible */
+    width: 100%;
+
+    /* "border-collapse: collapse" = les bordures des cellules
+       se fusionnent (sinon il y a des doubles bordures) */
+    border-collapse: collapse;
+
+    /* Espace autour du tableau */
+    margin: 20px 0;
+
+    /* Taille du texte dans le tableau */
+    font-size: 15px;
+
+    /* Coins arrondis du tableau */
+    border-radius: 8px;
+
+    /* "overflow: hidden" pour que les coins arrondis fonctionnent */
+    overflow: hidden;
+}
+
+/* Sur mobile, le tableau peut défiler horizontalement
+   si il est trop large pour l'écran */
+@media (max-width: 600px) {
+    table {
+        font-size: 13px;
+    }
+    table th, table td {
+        padding: 8px 6px;
+    }
+}
+
+/* Les cellules d'en-tête du tableau (les titres des colonnes) */
+table th {
+    /* Fond bleu foncé */
+    background-color: #2c5aa0;
+
+    /* Texte blanc */
+    color: white;
+
+    /* Espace intérieur des cellules */
+    padding: 14px 12px;
+
+    /* Texte aligné à gauche */
+    text-align: left;
+
+    /* Espacement entre les lettres pour un look plus propre */
+    letter-spacing: 0.5px;
+}
+
+/* Les cellules normales du tableau */
+table td {
+    padding: 12px;
+
+    /* Bordure fine en bas de chaque ligne */
+    border-bottom: 1px solid #e0e8f0;
+}
+
+/* Les lignes paires (2ème, 4ème, 6ème...) ont un fond gris clair */
+/* C'est ce qu'on appelle le "zebra striping" (rayures de zèbre) */
+table tr:nth-child(even) {
+    background-color: #f5f8fc;
+}
+
+/* Quand on passe la souris sur une ligne, elle devient bleue clair */
+table tr:hover {
+    background-color: #dceeff;
+}
+
+
+/* ============================================================ */
+/* PARTIE 8 : ENCADRÉS (boîtes colorées pour attirer l'œil)   */
+/* Les encadrés servent à mettre en valeur une info importante */
+/* Ex : "💡 Le conseil du jour", "ℹ️ Comment ça marche ?"     */
+/* ============================================================ */
+.encadre {
+    /* Fond jaune clair */
+    background-color: #fff8e1;
+
+    /* Bordure gauche orange épaisse */
+    border-left: 5px solid #ffc107;
+
+    /* Bordure complète plus fine */
+    border: 1px solid #ffd54f;
+    border-left: 5px solid #ffc107;
+
+    /* Espace intérieur */
+    padding: 20px 24px;
+
+    /* Coins arrondis */
+    border-radius: 8px;
+
+    /* Espace autour de l'encadré */
+    margin: 25px 0;
+}
+
+/* Titre à l'intérieur d'un encadré */
+.encadre h3 {
+    /* Couleur marron/orangé pour correspondre à la bordure */
+    color: #8a6000;
+
+    /* Enlève la marge en haut */
+    margin-top: 0;
+}
+
+
+/* ============================================================ */
+/* PARTIE 9 : BOÎTES DE CONSEILS                               */
+/* Utilisées sur la page Conseils et la page Équipe.           */
+/* Chaque conseil ou chaque membre est dans une "conseil-box". */
+/* ============================================================ */
+.conseil-box {
+    /* Fond blanc légèrement bleuté */
+    background-color: #f7faff;
+
+    /* Bordure à gauche bleue épaisse = signature visuelle */
+    border-left: 5px solid #3a7bd5;
+
+    /* Bordure légère tout autour */
+    border: 1px solid #d0e4f7;
+    border-left: 5px solid #3a7bd5;
+
+    /* Espace intérieur */
+    padding: 20px 24px;
+
+    /* Espace en bas entre chaque boîte */
+    margin-bottom: 20px;
+
+    /* Coins arrondis à droite seulement (gauche = la bordure bleue) */
+    border-radius: 0 10px 10px 0;
+
+    /* Transition douce au survol */
+    transition: box-shadow 0.2s;
+}
+
+/* Effet au survol d'une boîte conseil */
+.conseil-box:hover {
+    /* Ombre plus marquée pour donner l'impression que ça "monte" */
+    box-shadow: 0 4px 16px rgba(58, 123, 213, 0.15);
+}
+
+/* Titre dans une boîte conseil */
+.conseil-box h3 {
+    /* Enlève la marge en haut */
+    margin-top: 0;
+
+    /* Couleur bleu foncé */
+    color: #2c5aa0;
+}
+
+
+/* ============================================================ */
+/* PARTIE 10 : CARTES MEMBRES (page Équipe)                    */
+/* Chaque membre de l'équipe est affiché dans une carte.       */
+/* Les cartes s'organisent en grille sur grand écran.          */
+/* ============================================================ */
+
+/* Conteneur de la grille des membres */
+.grille-membres {
+    /* "display: grid" = organise les éléments en grille */
+    display: grid;
+
+    /* Sur grand écran : 3 colonnes de largeur égale */
+    grid-template-columns: repeat(3, 1fr);
+
+    /* Espace entre les cartes */
+    gap: 24px;
+
+    /* Espace en haut */
+    margin-top: 20px;
+}
+
+/* Sur tablette : 2 colonnes */
+@media (max-width: 900px) {
+    .grille-membres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Sur téléphone : 1 colonne */
+@media (max-width: 500px) {
+    .grille-membres {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Une carte membre individuelle */
+.carte-membre {
+    /* Fond blanc */
+    background-color: white;
+
+    /* Bordure grise discrète */
+    border: 1px solid #d0e4f7;
+
+    /* Coins très arrondis pour un look "carte" */
+    border-radius: 14px;
+
+    /* Espace intérieur */
+    padding: 24px 20px;
+
+    /* Centrer le contenu de la carte */
+    text-align: center;
+
+    /* Ombre légère */
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+
+    /* Transition pour l'effet au survol */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* La carte "monte" légèrement au survol */
+.carte-membre:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(58, 123, 213, 0.18);
+}
+
+/* Numéro du membre (ex: "01") */
+.carte-membre .numero {
+    /* Grand numéro bleu */
+    font-size: 32px;
+    font-weight: bold;
+    color: #3a7bd5;
+
+    /* Espace en bas */
+    margin-bottom: 8px;
+}
+
+/* Nom du membre */
+.carte-membre h3 {
+    margin: 0 0 8px 0;
+    color: #1a3a6e;
+    font-size: 16px;
+}
+
+/* Rôle/description du membre */
+.carte-membre .role {
+    color: #666;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 14px;
+}
+
+/* Bouton "Voir ma photo" dans la carte membre */
+.btn-photo {
+    /* Fond bleu */
+    background-color: #3a7bd5;
+
+    /* Texte blanc */
+    color: white;
+
+    /* Pas de bordure */
+    border: none;
+
+    /* Espace intérieur du bouton */
+    padding: 9px 20px;
+
+    /* Coins arrondis */
+    border-radius: 20px;
+
+    /* Curseur main au survol (indique que c'est cliquable) */
+    cursor: pointer;
+
+    /* Taille du texte */
+    font-size: 14px;
+
+    /* Texte gras */
+    font-weight: bold;
+
+    /* Transition douce */
+    transition: background-color 0.2s;
+}
+
+/* Changement de couleur au survol du bouton */
+.btn-photo:hover {
+    background-color: #1a3a6e;
+}
+
+/* Zone où la photo apparaît après le clic (cachée par défaut) */
+.photo-membre {
+    /* Caché par défaut */
+    display: none;
+
+    /* Espace en haut */
+    margin-top: 14px;
+}
+
+/* L'image dans la zone photo */
+.photo-membre img {
+    /* Largeur max = largeur de la carte */
+    max-width: 100%;
+
+    /* Hauteur fixe avec objet centré */
+    height: 180px;
+    object-fit: cover;
+
+    /* Coins arrondis */
+    border-radius: 10px;
+
+    /* Bordure bleue */
+    border: 2px solid #3a7bd5;
+}
+
+
+/* ============================================================ */
+/* PARTIE 11 : FORMULAIRES                                     */
+/* Les formulaires servent à collecter des infos :             */
+/* - Page Réservation : nom, destination, dates, budget...     */
+/* - Page Contact : nom, email, message...                     */
+/* ============================================================ */
+
+/* Chaque ligne du formulaire (label + champ de saisie) */
+.form-ligne {
+    /* Espace entre chaque ligne du formulaire */
+    margin-bottom: 18px;
+}
+
+/* Les labels = les titres des champs (ex: "Ton prénom :") */
+.form-ligne label {
+    /* Texte en gras */
+    font-weight: bold;
+
+    /* Couleur bleu foncé */
+    color: #2c5aa0;
+
+    /* Taille légèrement plus grande */
+    font-size: 15px;
+}
+
+/* Tous les champs de saisie :
+   - input[type="text"] = champ texte
+   - input[type="email"] = champ email
+   - input[type="date"] = champ date
+   - select = menu déroulant
+   - textarea = grande zone de texte */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    /* Prend toute la largeur disponible */
+    width: 100%;
+
+    /* Espace intérieur du champ */
+    padding: 11px 14px;
+
+    /* Espace en haut entre le label et le champ */
+    margin-top: 6px;
+
+    /* Bordure grise */
+    border: 1px solid #b0c4de;
+
+    /* Coins arrondis */
+    border-radius: 7px;
+
+    /* Taille du texte tapé dans le champ */
+    font-size: 15px;
+
+    /* Police identique au reste du site */
+    font-family: Arial, sans-serif;
+
+    /* "box-sizing: border-box" = le padding est inclus
+       dans la largeur, pas ajouté en plus */
+    box-sizing: border-box;
+
+    /* Transition pour l'effet focus */
+    transition: border-color 0.2s;
+}
+
+/* Quand on clique dans un champ (focus) */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    /* Bordure bleue pour montrer que le champ est actif */
+    border-color: #3a7bd5;
+
+    /* Contour bleu autour du champ */
+    outline: 2px solid rgba(58, 123, 213, 0.25);
+}
+
+/* Zone de texte grande (textarea) */
+textarea {
+    /* Peut être redimensionnée en hauteur seulement */
+    resize: vertical;
+}
+
+/* Bouton d'envoi du formulaire */
+.bouton-envoyer {
+    /* Fond bleu */
+    background-color: #3a7bd5;
+
+    /* Texte blanc */
+    color: white;
+
+    /* Espace intérieur */
+    padding: 13px 35px;
+
+    /* Pas de bordure */
+    border: none;
+
+    /* Coins arrondis */
+    border-radius: 7px;
+
+    /* Taille du texte */
+    font-size: 16px;
+
+    /* Curseur main */
+    cursor: pointer;
+
+    /* Texte en gras */
+    font-weight: bold;
+
+    /* Transition douce */
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* Effet au survol du bouton */
+.bouton-envoyer:hover {
+    /* Fond bleu foncé */
+    background-color: #1a3a6e;
+
+    /* Légère montée du bouton */
+    transform: translateY(-1px);
+}
+
+
+/* ============================================================ */
+/* PARTIE 12 : MESSAGE DE CONFIRMATION (JavaScript)            */
+/* Cette boîte verte apparaît APRÈS que le formulaire          */
+/* est envoyé. Elle est gérée par JavaScript (script.js).      */
+/* Elle est cachée par défaut et apparaît quand on envoie.     */
+/* ============================================================ */
+.message-confirmation {
+    /* Fond vert clair */
+    background-color: #d4edda;
+
+    /* Bordure verte */
+    border: 1px solid #28a745;
+    border-left: 5px solid #28a745;
+
+    /* Espace intérieur */
+    padding: 20px 24px;
+
+    /* Coins arrondis */
+    border-radius: 8px;
+
+    /* Cachée par défaut (JavaScript va l'afficher au bon moment) */
+    display: none;
+
+    /* Espace en haut */
+    margin-top: 20px;
+}
+
+/* Titre du message de confirmation */
+.message-
